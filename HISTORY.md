@@ -1,3 +1,7 @@
+### v0.5.0
+   Minor updates - changed to use `identity` rather than `eidentity` where possible.
+   Renamed `foreachTree` to `forEachTree` and `foreachForest` to `forEachForest`
+
 ### v0.4.0
    Updated to use new package definition.
 

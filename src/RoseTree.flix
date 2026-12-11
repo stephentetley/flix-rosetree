@@ -1,18 +1,10 @@
 /*
  * Copyright 2020 Stephen Tetley
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *   http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * Use of this source code is governed by the Apache 2.0 license
+ * that can be found in the LICENSE.md file.
  */
+
 
 
 pub mod RoseTree {
@@ -66,7 +58,7 @@ pub mod RoseTree {
             let Node(b, ks2) = y1;
             if (a == b) loopList(ks1, ks2, ktree) else ktree(false)
         };
-        loopTree(t1, t2, eidentity)
+        loopTree(t1, t2, identity)
         
 
 
@@ -161,7 +153,7 @@ pub mod RoseTree {
                 case Node(a, xs)  => loopList(xs, vs -> ktree(Chain.cons(a, vs)))
             }
         };
-        loopTree(x, eidentity) |> Chain.toList
+        loopTree(x, identity) |> Chain.toList
 
 
     pub def postorder(x: Tree[a]): List[a] =
@@ -175,13 +167,13 @@ pub mod RoseTree {
                 case Node(a, xs)  => loopList(xs, vs -> ktree(Chain.snoc(vs, a)))
             }
         };
-        loopTree(x, eidentity) |> Chain.toList
+        loopTree(x, identity) |> Chain.toList
 
 
     ///
     /// Tree catamorphism
     ///
-    pub def foldTree(f: (a, List[b]) -> b, t: Tree[a]): b =
+    pub def foldTree(f: (a, List[b]) -> b \ ef, t: Tree[a]): b \ ef =
         def loopTree(x, ktree) = {
             def loopList(ts, klist) = match ts {
                 case Nil => klist(Nil)
@@ -207,14 +199,14 @@ pub mod RoseTree {
 
 
     /// Traversal order is preorder (check...)
-    pub def foreachTree(f: a -> Unit \ ef, t: Tree[a]): Unit \ ef =
+    pub def forEachTree(f: a -> Unit \ ef, t: Tree[a]): Unit \ ef =
         let Node(a,xs) = t;
         f(a);
-        foreachForest(f, xs)
+        forEachForest(f, xs)
 
-    pub def foreachForest(f: a -> Unit \ ef, ts: Forest[a]): Unit \ ef = match ts {
-        case Nil => ()
-        case x :: rs => { foreachTree(f, x); foreachForest(f, rs) }
+    pub def forEachForest(f: a -> Unit \ ef, ts: Forest[a]): Unit \ ef = match ts {
+        case Nil     => ()
+        case x :: rs => { forEachTree(f, x); forEachForest(f, rs) }
     }
 
     pub def unfoldTree(f: b -> (a, List[b]) \ ef, st: b): Tree[a] \ ef =
@@ -235,7 +227,7 @@ pub mod RoseTree {
 
 
     pub def sequence(t: Tree[m[a]]): m[Tree[a]] with Applicative[m] =
-        traverse(eidentity, t)
+        traverse(identity, t)
 
     pub def traverse(f: a -> m[b] \ ef, t: Tree[a]): m[Tree[b]] \ ef with Applicative[m] =
         traverseTree(f, t, eidentity)
@@ -265,3 +257,4 @@ pub mod RoseTree {
         }
 
 }
+
