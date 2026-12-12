@@ -1,6 +1,8 @@
 ### v0.5.0
-   Minor updates - changed to use `identity` rather than `eidentity` where possible.
-   Renamed `foreachTree` to `forEachTree` and `foreachForest` to `forEachForest`
+   Changed to use `identity` rather than `eidentity` where possible.
+   Renamed `foreachTree` to `forEachTree` and `foreachForest` to `forEachForest`.
+   Added `drawsTree` and `drawsForest`.
+   More tests for `preorder` and `postorder`.
 
 ### v0.4.0
    Updated to use new package definition.

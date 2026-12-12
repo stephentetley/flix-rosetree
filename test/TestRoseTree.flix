@@ -12,6 +12,26 @@ mod TestRoseTree {
 
     use RoseTree.Tree
     use RoseTree.Tree.{Node}
+    use RoseTree.{singleton}
+
+    // A
+    // |
+    // +- B
+    // |  |
+    // |  +- E
+    // |  |
+    // |  `- F
+    // |
+    // +- C
+    // |
+    // `- D
+    //    |
+    //    `- G
+    def tree01(): Tree[Char] = 
+        let b = Node('B', List#{singleton('E'), singleton('F')});
+        let c = singleton('C');
+        let d = Node('D', List#{singleton('G')});
+        Node('A', List#{b, c, d})
 
     /////////////////////////////////////////////////////////////////////////////
     // equals                                                                  //
@@ -84,6 +104,13 @@ mod TestRoseTree {
         let t1 = Node(1, Node(2, Node(4, Nil) :: Node(5, Nil) :: Nil) :: Node(3, Nil) :: Nil);
         Assert.assertEq(expected = List#{1, 2, 4, 5, 3}, preorder(t1))
 
+    @Test
+    def preorder02(): Unit \ Assert =
+        use RoseTree.{preorder};
+        let t1 = tree01();
+        Assert.assertEq(expected = List#{'A', 'B', 'E', 'F', 'C', 'D', 'G'}, preorder(t1))
+
+
     /////////////////////////////////////////////////////////////////////////////
     // postorder                                                               //
     /////////////////////////////////////////////////////////////////////////////
@@ -94,6 +121,12 @@ mod TestRoseTree {
         let t1 = Node(1, Node(2, Node(4, Nil) :: Node(5, Nil) :: Nil) :: Node(3, Nil) :: Nil);
         Assert.assertEq(expected = List#{4, 5, 2, 3, 1}, postorder(t1))
 
+    @Test
+    def postorder02(): Unit \ Assert =
+        use RoseTree.{postorder};
+        let t1 = tree01();
+        Assert.assertEq(expected = List#{'E', 'F', 'B', 'C', 'G', 'D', 'A'}, postorder(t1))
+        
     /////////////////////////////////////////////////////////////////////////////
     // foldTree                                                            //
     /////////////////////////////////////////////////////////////////////////////
